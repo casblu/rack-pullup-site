@@ -26,23 +26,6 @@ function noiseTex() {
     g.putImageData(d, 0, 0);
   });
 }
-function woodTex() {
-  return canvasTex(1024, 256, (g, w, h) => {
-    g.fillStyle = "#c9985f"; g.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y++) {
-      const n = Math.sin(y * 0.19 + Math.sin(y * 0.047) * 3.1) * 0.5 + Math.sin(y * 0.53) * 0.2 + (Math.random() - 0.5) * 0.35;
-      g.fillStyle = n > 0 ? `rgba(120,72,30,${0.05 + n * 0.16})` : `rgba(255,214,160,${0.04 + -n * 0.1})`;
-      g.fillRect(0, y, w, 1);
-    }
-    g.lineWidth = 1;
-    for (let i = 0; i < 260; i++) {
-      const y = Math.random() * h, x = Math.random() * w, len = 120 + Math.random() * 520, a = 0.05 + Math.random() * 0.12;
-      g.strokeStyle = `rgba(92,52,20,${a})`; g.beginPath(); g.moveTo(x, y);
-      g.bezierCurveTo(x + len * 0.3, y + (Math.random() - 0.5) * 4, x + len * 0.7, y + (Math.random() - 0.5) * 4, x + len, y + (Math.random() - 0.5) * 3);
-      g.stroke();
-    }
-  }, true);
-}
 function knurlTex() {
   return canvasTex(64, 64, (g, w, h) => {
     g.fillStyle = "#555"; g.fillRect(0, 0, w, h);
@@ -58,19 +41,17 @@ function knurlTex() {
 function makeMaterials() {
   const noise = noiseTex(); noise.repeat.set(3, 3);
   const knurl = knurlTex(); knurl.repeat.set(16, 22);
-  const wood = woodTex();
   return {
     steel: new THREE.MeshPhysicalMaterial({ color: 0x1a1b1e, roughness: 0.6, metalness: 0.5, bumpMap: noise, bumpScale: 0.35, clearcoat: 0.06, clearcoatRoughness: 0.7 }),
     bar: new THREE.MeshPhysicalMaterial({ color: 0x232427, roughness: 0.36, metalness: 0.78, clearcoat: 0.1, clearcoatRoughness: 0.5 }),
     knurl: new THREE.MeshStandardMaterial({ color: 0x2c2d31, roughness: 0.46, metalness: 0.85, bumpMap: knurl, bumpScale: 2.4 }),
-    oak: new THREE.MeshStandardMaterial({ map: wood, bumpMap: wood, bumpScale: 0.5, roughness: 0.56, metalness: 0 }),
     rubber: new THREE.MeshStandardMaterial({ color: 0x0d0d0e, roughness: 0.95, metalness: 0 }),
     skin: new THREE.MeshStandardMaterial({ color: 0xb98563, roughness: 0.7 }),
     hair: new THREE.MeshStandardMaterial({ color: 0x1d1612, roughness: 0.9 }),
     tee: new THREE.MeshStandardMaterial({ color: 0x6f7378, roughness: 0.92 }),
     shorts: new THREE.MeshStandardMaterial({ color: 0x232427, roughness: 0.9 }),
-    hanger: new THREE.MeshStandardMaterial({ color: 0xb98a58, roughness: 0.55 }),
-    dimline: new THREE.LineBasicMaterial({ color: 0x9a6a38, depthTest: false, transparent: true }),
+    hanger: new THREE.MeshStandardMaterial({ color: 0x17181a, roughness: 0.5 }),
+    dimline: new THREE.LineBasicMaterial({ color: 0x4f5760, depthTest: false, transparent: true }),
   };
 }
 let M;
@@ -175,18 +156,6 @@ function buildClothes(spec) {
   group.position.set(0, spec.y * IN, spec.z * IN);
   return { group, items };
 }
-function folded(group, x, y, z) {
-  const cols = [0xd9d1bf, 0x4b5563, 0x8a6d55];
-  cols.forEach((c, i) => { const b = rbox(14, 2.4, 11, new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 }), 0.8); group.add(place(b, x + (i % 2) * 0.4, y + 1.2 + i * 2.4, z)); });
-}
-function sneakers(group, x, y, z) {
-  const mat = new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.8 });
-  for (const s of [-1, 1]) {
-    group.add(place(rbox(3.9, 1, 10.5, M.rubber, 0.4), x + s * 2.6, y + 0.5, z));
-    group.add(place(rbox(3.6, 2.6, 9.6, mat, 1), x + s * 2.6, y + 2.2, z - 0.3));
-  }
-}
-
 /* ───────────────────────── dimension callouts ───────────────────────── */
 function makeDims(group, layer, defs) {
   const dg = new THREE.Group(); dg.renderOrder = 5; group.add(dg);
@@ -240,9 +209,6 @@ function buildA(layer) {
   }
   barWithGussets(g, { y: 84, z: 0, xin: 22 });
   g.add(place(cyl(0.625, 46, "x", M.bar), 0, 68, -9));
-  for (const z of [-12.5, 12.5]) g.add(place(rbox(44, 1.5, 1.5, M.steel), 0, 11, z));
-  g.add(place(rbox(43.8, 1, 28, M.oak, 0.12), 0, 12.25, 0));
-  folded(g, -11, 12.75, 1); sneakers(g, 12, 12.75, 1);
   const clothes = buildClothes({ x0: -21.4, x1: 21.4, y: 68, z: -9 });
   g.add(clothes.group);
   const dimsDef = [
@@ -253,48 +219,16 @@ function buildA(layer) {
     { label: "Clothes rail Ø1.25 in, at 68 in", pt: 1, p: V3(0, 68 * IN, -9 * IN) },
     { label: "2×2 in uprights, 11 ga", pt: 1, p: V3(23 * IN, 40 * IN, 1.2 * IN) },
     { label: "2×3 in feet", pt: 1, p: V3(-23 * IN, 1.4 * IN, 17 * IN) },
-    { label: "Oak shelf", pt: 1, p: V3(0, 12.8 * IN, 11 * IN) },
+    { label: "Rubber leveling pads", pt: 1, p: V3(23 * IN, 0.3 * IN, 16.4 * IN) },
   ];
   const dims = makeDims(g, layer, dimsDef);
   return { id: "A", group: g, clothes, dims, outriggers, bar: { y: 84, z: 0 }, hasOutriggers: true,
-    title: "A · Frame — heavy H-frame",
-    blurb: "Two steel uprights on deep feet, a thick bar on top, a lower rail on rear arms and an oak shelf. The lead concept.",
+    title: "A · Tower — two-upright pull-up rack",
+    blurb: "Two square steel uprights on deep feet with fold-out outriggers, a thick knurled-grip bar on top, and a lower clothes rail on rear arms. All steel. The lead concept.",
     facts: ["48 × 36 × 86 in (about 56 in deep with outriggers)", "2×2 in 11 ga uprights; 1.9 in OD 12 ga bar", "About 80 lb of steel (estimate)"] };
 }
 
 function buildB(layer) {
-  const g = new THREE.Group();
-  g.add(place(rbox(46, 0.5, 24, M.steel, 0.2), 0, 0.25, 0));
-  for (const s of [-1, 1]) {
-    g.add(place(rbox(1.5, 66, 26, M.oak, 0.2), s * 24.25, 33, 0));
-    const x = s * 22.5;
-    g.add(place(rbox(2, 86, 2, M.steel), x, 43, 11.5));
-    g.add(place(rbox(0.9, 1.4, 5, M.steel), s * 23, 63, -4));
-    g.add(place(rbox(0.75, 1.5, 13, M.oak, 0.1), s * 23.1, 13.25, -5));
-  }
-  barWithGussets(g, { y: 84, z: 11.5, xin: 21.5 });
-  g.add(place(cyl(0.625, 47, "x", M.bar), 0, 63, -4));
-  g.add(place(rbox(46.4, 1, 15, M.oak, 0.12), 0, 14.4, -5));
-  folded(g, -10, 14.9, -5); sneakers(g, 11, 14.9, -4);
-  const clothes = buildClothes({ x0: -22.3, x1: 22.3, y: 63, z: -4 });
-  g.add(clothes.group);
-  const dimsDef = [
-    { label: "86 in", a: () => V3(31 * IN, 0, 15 * IN), b: () => V3(31 * IN, 86 * IN, 15 * IN), tick: V3(1, 0, 0) },
-    { label: "50 in", a: () => V3(-25 * IN, 0, 19 * IN), b: () => V3(25 * IN, 0, 19 * IN), tick: V3(0, 0, 1) },
-    { label: "26 in", a: () => V3(-32 * IN, 0, -13 * IN), b: () => V3(-32 * IN, 0, 13 * IN), tick: V3(1, 0, 0) },
-    { label: "Pull-up bar Ø1.9 in, 12 ga", pt: 1, p: V3(0, 84 * IN, 11.5 * IN) },
-    { label: "Oak side panels", pt: 1, p: V3(25 * IN, 40 * IN, 0) },
-    { label: "Steel ballast plate", pt: 1, p: V3(0, 0.5 * IN, 12 * IN) },
-    { label: "2×2 in steel uprights", pt: 1, p: V3(-22.5 * IN, 60 * IN, 12.8 * IN) },
-  ];
-  const dims = makeDims(g, layer, dimsDef);
-  return { id: "B", group: g, clothes, dims, outriggers: [], bar: { y: 84, z: 11.5 }, hasOutriggers: false,
-    title: "B · Console — wardrobe furniture",
-    blurb: "Oak side panels and shelves with steel uprights rising to the bar. A steel plate in the base adds ballast. The most furniture-like option.",
-    facts: ["50 × 26 × 86 in", "Steel ballast plate in the base", "About 60 lb of steel plus wood (estimate)"] };
-}
-
-function buildC(layer) {
   const g = new THREE.Group(); const X = 23.05;
   const zRear = (y) => -17 + 14.5 * (y - 0.3) / 87.7, zFront = (y) => 17 - 14.5 * (y - 0.3) / 87.7;
   for (const s of [-1, 1]) {
@@ -303,16 +237,12 @@ function buildC(layer) {
     g.add(rod([x, 0.45, -17], [x, 87.5, -2.5], 0.95));
     g.add(place(rbox(2.6, 1.6, 8, M.steel, 0.3), x, 87.8, 0));
     for (const z of [-17, 17]) g.add(place(cyl(1.05, 0.5, "y", M.rubber, 20), x, 0.25, z));
-    for (const y of [12]) {
-      g.add(place(cyl(0.625, 2, "x", M.bar), x, y, zRear(y)));
-    }
   }
   g.add(place(cyl(0.95, 48.2, "x", M.bar), 0, 86, 0));
   knurlPair(g, 86, 0);
   g.add(place(cyl(0.625, 46.2, "x", M.bar), 0, 62, zRear(62)));
-  for (const z of [zRear(12), zFront(12)]) g.add(place(cyl(0.625, 46.2, "x", M.bar), 0, 12, z));
-  g.add(place(rbox(45.8, 1, 29.8, M.oak, 0.12), 0, 13.1, 0));
-  folded(g, -11, 13.6, -1); sneakers(g, 12, 13.6, 0);
+  // low steel cross-tie between the front legs and between the rear legs for rigidity
+  for (const z of [zRear(14), zFront(14)]) g.add(place(cyl(0.625, 46.2, "x", M.bar), 0, 14, z));
   const clothes = buildClothes({ x0: -21.9, x1: 21.9, y: 62, z: zRear(62) });
   g.add(clothes.group);
   const dimsDef = [
@@ -324,9 +254,9 @@ function buildC(layer) {
     { label: "Clothes rail Ø1.25 in", pt: 1, p: V3(8 * IN, 62 * IN, zRear(62) * IN) },
   ];
   const dims = makeDims(g, layer, dimsDef);
-  return { id: "C", group: g, clothes, dims, outriggers: [], bar: { y: 86, z: 0 }, hasOutriggers: false,
-    title: "C · Ladder — splayed A-frame",
-    blurb: "Ladder-style side frames with legs splayed front and back for a deep stance at the floor and a narrow top. Rungs and a rail take hangers.",
+  return { id: "B", group: g, clothes, dims, outriggers: [], bar: { y: 86, z: 0 }, hasOutriggers: false,
+    title: "B · A-frame — splayed steel frame",
+    blurb: "Splayed legs front and back for a deep stance at the floor and a narrow top. All steel, with low cross-ties. It has four legs rather than two uprights.",
     facts: ["48 × 34 × 88 in", "1.9 in OD round legs, 12 ga", "About 65 lb (estimate)"] };
 }
 
@@ -411,7 +341,7 @@ export async function initViewer({ reduceMotion }) {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.26 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
-  const concepts = { A: buildA(layer), B: buildB(layer), C: buildC(layer) };
+  const concepts = { A: buildA(layer), B: buildB(layer) };
   const figure = buildFigure(); scene.add(figure);
   for (const c of Object.values(concepts)) { scene.add(c.group); c.group.visible = false; }
 
@@ -429,7 +359,7 @@ export async function initViewer({ reduceMotion }) {
   let tween = null;
   function fitDist() {
     const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-    return Math.max(1.42 / Math.sin(vf / 2), 1.0 / Math.sin(hf / 2));
+    return Math.max(1.56 / Math.sin(vf / 2), 1.0 / Math.sin(hf / 2));
   }
   function goView(name, instant) {
     state.view = name;
