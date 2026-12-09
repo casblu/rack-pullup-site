@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PERCH — the clothes rack that doubles as a pull-up bar (concept)</title>
+<meta name="description" content="A freestanding clothes rack that doubles as a pull-up bar. Concept stage: explore the design in 3D, see the specs and design targets, and get notified.">
+<meta name="theme-color" content="#f4f1ea">
+<meta property="og:title" content="PERCH — the clothes rack that pulls its weight (concept)">
+<meta property="og:description" content="A freestanding clothes rack that doubles as a pull-up bar. Concept stage.">
+<meta property="og:image" content="img/hero-bedroom.webp">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131315'/%3E%3Crect x='6' y='8' width='20' height='3' rx='1.5' fill='%23c9985f'/%3E%3Crect x='7' y='8' width='2.5' height='17' fill='%23f4f1ea'/%3E%3Crect x='22.5' y='8' width='2.5' height='17' fill='%23f4f1ea'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<script src="js/config.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Home"><span class="brand-mark" aria-hidden="true"></span><span data-brand>PERCH</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#explore">3D model</a>
+    <a href="#specs">Specs</a>
+    <a href="#safety">Safety</a>
+    <a href="#compare">Compare</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-dark btn-sm" href="#notify" data-notify>Get notified</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-copy">
+    <p class="eyebrow reveal"><span class="dot"></span> Concept stage &middot; design in progress</p>
+    <h1 class="reveal d1">Your clothes rack,<br><em>with a workout built in.</em></h1>
+    <p class="lede reveal d2"><span data-brand>PERCH</span> is a freestanding clothes rack that doubles as a pull-up bar, so a place to train is always at home and never looks like a gym.</p>
+    <div class="cta-row reveal d3">
+      <a class="btn btn-dark" href="#notify" data-notify>Get notified</a>
+      <a class="btn btn-ghost" href="#explore">Explore it in 3D <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+  <figure class="hero-fig wrap-wide reveal d2">
+    <img src="img/hero-bedroom.webp" srcset="img/hero-bedroom-640.webp 640w, img/hero-bedroom.webp 1280w" sizes="(max-width: 900px) 100vw, 1240px" width="1280" height="720" alt="Concept render: a matte black steel rack with an oak shelf and a top bar, holding neatly hung shirts and jackets in a bright modern bedroom" fetchpriority="high" decoding="async">
+    <figcaption><span class="tag">Concept render</span> AI-generated illustration of the design idea &mdash; not a product photo.</figcaption>
+  </figure>
+</section>
+
+<!-- AT A GLANCE -->
+<section class="glance wrap">
+  <div class="glance-grid">
+    <div class="reveal"><b>86 in</b><span>overall height, about 7 ft 2 in</span></div>
+    <div class="reveal d1"><b>48 in</b><span>wide, with a 44 in clear bar span</span></div>
+    <div class="reveal d2"><b>1.9 in</b><span>round steel bar, 12 gauge</span></div>
+    <div class="reveal d3"><b>300 lb</b><span>user, as a design target &mdash; pending testing</span></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="wrap">
+    <p class="eyebrow reveal">How it works</p>
+    <h2 class="reveal d1">Furniture by day. <em>A pull-up bar when you want one.</em></h2>
+    <div class="how-grid">
+      <div class="how-text">
+        <ol class="steps">
+          <li class="reveal"><span class="num">01</span><div><h3>Hang your clothes</h3><p>A lower rail sits behind the bar and carries everyday clothing, with an oak shelf below for folded knits and shoes.</p></div></li>
+          <li class="reveal d1"><span class="num">02</span><div><h3>Slide them aside</h3><p>The rail is set back from the bar, so hangers slide to either end and your pull-up space opens up. No unpacking, no setup.</p></div></li>
+          <li class="reveal d2"><span class="num">03</span><div><h3>Pull</h3><p>A thick round steel bar spans the top. A wide base and fold-out outriggers keep the frame planted while you train.</p></div></li>
+        </ol>
+        <p class="note reveal">Not a gym bolted into the bedroom: one object that does both jobs.</p>
+      </div>
+      <figure class="how-fig reveal d1">
+        <img src="img/pullup-action.webp" srcset="img/pullup-action-640.webp 640w, img/pullup-action.webp 1152w" sizes="(max-width: 900px) 100vw, 560px" width="1152" height="864" alt="Concept render of a muscular person seen from behind doing a pull-up on the top bar, with hung clothes slid to one side" loading="lazy" decoding="async">
+        <figcaption><span class="tag">Concept render</span> Clothes slide clear, the bar is free.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3D VIEWER -->
+<section class="section dark" id="explore">
+  <div class="wrap-wide">
+    <div class="viewer-head">
+      <p class="eyebrow reveal">Interactive 3D</p>
+      <h2 class="reveal d1">Explore the design</h2>
+      <p class="lede reveal d2">Built to the research dimensions. Drag to orbit, scroll or pinch to zoom, then switch between three concept directions.</p>
+    </div>
+    <div class="viewer" id="viewer" data-state="idle">
+      <div class="stage" id="stage">
+        <canvas id="gl" aria-label="Interactive 3D model of the clothes rack and pull-up bar" role="img"></canvas>
+        <div class="dimlayer" id="dimlayer" aria-hidden="true"></div>
+        <div class="stage-msg" id="stagemsg">Loading 3D model&hellip;</div>
+        <div class="stage-hint" id="stagehint">Drag to orbit &middot; pinch or scroll to zoom</div>
+        <span class="tag tag-float">3D model: design-intent, not final</span>
+      </div>
+      <aside class="panel">
+        <div class="panel-block">
+          <h3>Concept</h3>
+          <div class="seg seg-3" id="seg-concept" role="tablist">
+            <button role="tab" data-concept="A" aria-selected="true">A &middot; Frame</button>
+            <button role="tab" data-concept="B" aria-selected="false">B &middot; Console</button>
+            <button role="tab" data-concept="C" aria-selected="false">C &middot; Ladder</button>
+          </div>
+          <div class="concept-info" id="cinfo" aria-live="polite"></div>
+        </div>
+        <div class="panel-block">
+          <h3>Mode</h3>
+          <div class="seg seg-2" id="seg-mode">
+            <button data-mode="clothes" aria-pressed="true">Clothes on</button>
+            <button data-mode="workout" aria-pressed="false">Workout mode</button>
+          </div>
+          <div class="toggles">
+            <label class="switch"><input type="checkbox" id="t-dims" checked><span class="knob"></span>Dimension callouts</label>
+            <label class="switch" id="lbl-outrig"><input type="checkbox" id="t-outrig"><span class="knob"></span>Fold-out outriggers</label>
+            <label class="switch"><input type="checkbox" id="t-spin" checked><span class="knob"></span>Slow auto-rotate</label>
+          </div>
+        </div>
+        <div class="panel-block">
+          <h3>View</h3>
+          <div class="seg seg-4" id="seg-view">
+            <button data-view="iso" aria-pressed="true">3/4</button>
+            <button data-view="front" aria-pressed="false">Front</button>
+            <button data-view="side" aria-pressed="false">Side</button>
+            <button data-view="top" aria-pressed="false">Top</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="fine reveal">Concept A leads because its numbers are the most developed in the research. All three are open options; the choice is not made yet. Dimensions in inches.</p>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section class="section" id="details">
+  <div class="wrap">
+    <p class="eyebrow reveal">Details</p>
+    <h2 class="reveal d1">Quiet hardware, <em>built to take load.</em></h2>
+    <div class="detail-grid">
+      <figure class="detail reveal">
+        <img src="img/closeup-steel-bar.webp" srcset="img/closeup-steel-bar-640.webp 640w, img/closeup-steel-bar.webp 1152w" sizes="(max-width: 900px) 100vw, 380px" width="1152" height="864" alt="Concept render close-up: thick round matte black steel bar welded to a gusset plate on a square steel upright" loading="lazy" decoding="async">
+        <figcaption><span class="tag">Concept render</span><h3>The bar</h3><p>1.9 in round tube with a welded gusset plate at each upright. Powder-coated matte black.</p></figcaption>
+      </figure>
+      <figure class="detail reveal d1">
+        <img src="img/closeup-foot-outrigger.webp" srcset="img/closeup-foot-outrigger-640.webp 640w, img/closeup-foot-outrigger.webp 1152w" sizes="(max-width: 900px) 100vw, 380px" width="1152" height="864" alt="Concept render close-up: a steel foot with rubber pad and a fold-out outrigger arm beside an oak shelf" loading="lazy" decoding="async">
+        <figcaption><span class="tag">Concept render</span><h3>Foot &amp; outrigger</h3><p>Deep feet with leveling pads; fold-out outriggers extend the base front and back for dynamic moves.</p></figcaption>
+      </figure>
+      <figure class="detail reveal d2">
+        <img src="img/closeup-knurled-grip.webp" srcset="img/closeup-knurled-grip-640.webp 640w, img/closeup-knurled-grip.webp 1152w" sizes="(max-width: 900px) 100vw, 380px" width="1152" height="864" alt="Concept render close-up: a chalked hand gripping a diamond-knurled section of a matte black steel bar" loading="lazy" decoding="async">
+        <figcaption><span class="tag">Concept render</span><h3>The grip</h3><p>An optional diamond-knurled zone on each side of the bar. Knurl depth and coverage are still open decisions.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="section tint" id="specs">
+  <div class="wrap">
+    <p class="eyebrow reveal">Specs</p>
+    <h2 class="reveal d1">Design targets, <em>not test results.</em></h2>
+    <p class="lede reveal d2">Everything here is a design target or an estimate from early research. Nothing has been built, load-tested or certified yet.</p>
+    <div class="table-scroll reveal">
+      <table class="specs">
+        <thead><tr><th>Spec</th><th>A &middot; Frame <span class="lead-pill">lead</span></th><th>B &middot; Console</th><th>C &middot; Ladder</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Overall (W &times; D &times; H)</th><td>48 &times; 36 &times; 86 in<br><small>about 56 in deep with outriggers</small></td><td>50 &times; 26 &times; 86 in</td><td>48 &times; 34 &times; 88 in</td></tr>
+          <tr><th scope="row">Uprights / legs</th><td>2 &times; 2 in square tube, 11 ga (0.120 in wall)</td><td>2 &times; 2 in square steel, 11 ga, with oak side panels</td><td>1.9 in OD round tube, 12 ga, splayed</td></tr>
+          <tr><th scope="row">Pull-up bar</th><td>1.9 in OD round, 12 ga; 44 in clear span</td><td>1.9 in OD round, 12 ga</td><td>1.9 in OD round, 12 ga</td></tr>
+          <tr><th scope="row">Clothes rail</th><td>1.25 in OD, 14 ga, on rear arms at 68 in</td><td>1.25 in OD, set between the panels</td><td>1.25 in OD, two rails on the rear legs</td></tr>
+          <tr><th scope="row">Base</th><td>2 &times; 3 in 11 ga feet, 36 in deep, rubber leveling pads</td><td>Steel ballast plate in the base</td><td>Splayed legs, about 34 in deep at the floor</td></tr>
+          <tr><th scope="row">Shelf</th><td>Solid oak, about 1 in thick</td><td>Solid oak</td><td>Solid oak</td></tr>
+          <tr><th scope="row">Frame weight (estimate)</th><td>about 80 lb steel</td><td>about 60 lb steel plus wood</td><td>about 65 lb</td></tr>
+          <tr><th scope="row">Target user weight</th><td colspan="3">300 lb &mdash; <strong>design target, pending testing</strong></td></tr>
+          <tr><th scope="row">Design load on the bar</th><td colspan="3">750 lb static (2.5 &times; 300 lb), following the consumer loading factor in ASTM F2276 &mdash; <strong>design target, pending testing</strong></td></tr>
+          <tr><th scope="row">Finish</th><td colspan="3">Powder-coated steel in matte black, oak shelf. Final finishes and colors are undecided.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine reveal">Estimates from early hand calculations and published material weights. See the research notes under Safety. These numbers will change as prototypes are built.</p>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="section" id="safety">
+  <div class="wrap">
+    <p class="eyebrow reveal">Safety &amp; anti-tip design</p>
+    <h2 class="reveal d1">Built around the <em>two ways it could fail.</em></h2>
+    <div class="cards">
+      <article class="card reveal">
+        <h3>Strong enough</h3>
+        <p>The bar is sized for a 300 lb user with a 2.5&times; factor, so 750 lb static at mid-span. In a hand calculation, a 1.9 in OD 12 ga bar over a 42 in span with two-hand loading gives a safety factor of about 2.7. A common 1 in garment-rack tube gives only about 1.0 to 1.4, which is why this design uses a thicker bar.</p>
+        <p class="fine">Hand calculation, not a test. A single-point load at mid-span is the harsher case (about 1.0 to 1.5), so physical load testing will decide it.</p>
+      </article>
+      <article class="card reveal d1">
+        <h3>Stays planted</h3>
+        <p>Tipping is the harder problem. A tall frame with a person swinging on it can overturn before any tube bends. The design answers with deep feet (36 in), fold-out outriggers that extend the base to about 56 in, a loaded oak shelf low in the frame, and an optional wall strap.</p>
+        <p class="fine">In the early calculation, a 36 in base alone is overcome by a sideways kipping push of roughly 60 lb at the bar. Whether to design for kipping or for strict pull-ups only is an open decision.</p>
+      </article>
+      <article class="card reveal d2">
+        <h3>Standards</h3>
+        <p>The design follows the intent of ASTM F2276 (Standard Specification for Fitness Equipment): stability, support of the user, no sharp edges, and the consumer loading factor of 2.5. ISO 20957-1 is the international counterpart.</p>
+        <p class="fine"><strong>This product is not tested or certified to any standard.</strong> A prototype will be tested before anything is sold.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="section tint" id="compare">
+  <div class="wrap">
+    <p class="eyebrow reveal">Compare</p>
+    <h2 class="reveal d1">Where it fits <em>between two familiar things.</em></h2>
+    <p class="lede reveal d2">Garment racks and pull-up towers each do their job well. This concept tries to do both in one frame. Figures are from public listings reviewed in December 2026.</p>
+    <div class="table-scroll reveal">
+      <table class="specs cmp">
+        <thead><tr><th></th><th>Typical garment rack</th><th>Typical pull-up tower</th><th><span data-brand>PERCH</span> <span class="lead-pill">design target</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Holds clothes</th><td>Yes, its main job</td><td>Not designed for it</td><td>Yes, rail plus shelf</td></tr>
+          <tr><th scope="row">Pull-ups</th><td>Rods listed at 44 to 50 lb each<sup>1</sup></td><td>Listed at 360 to 450 lb<sup>2</sup></td><td>300 lb user target, pending testing</td></tr>
+          <tr><th scope="row">Footprint</th><td>About 47 &times; 19 in or 36 &times; 18 in<sup>1</sup></td><td>About 41 to 44 &times; 38 to 44 in<sup>2</sup></td><td>48 &times; 36 in; about 56 in deep with outriggers</td></tr>
+          <tr><th scope="row">Base</th><td>Casters are common</td><td>Fixed feet, some folding</td><td>Fixed leveling feet, no casters planned</td></tr>
+          <tr><th scope="row">Look in a bedroom</th><td>Utility or industrial</td><td>Gym equipment</td><td>Matte black and oak; finish still open</td></tr>
+          <tr><th scope="row">Example prices</th><td>$28 to $54<sup>1</sup></td><td>$160 to $260<sup>2</sup></td><td>Not set</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine reveal"><sup>1</sup> Mainstays Double Garment Rack (44 lb per bar, 47.25 &times; 18.9 in, $27.92) and the VEVOR 36 in rolling rack (50 lb per rod, 300 lb total, $53.90), via Walmart. <sup>2</sup> Sportsroyals Power Tower (44 &times; 38 &times; 83 in, $159.99 to $179.99, Amazon) and JOROTO JU30 (41.3 &times; 44.1 &times; 82.7 in, 450 lb, $259.99, joroto.com). Prices change often.
+    </p>
+    <ul class="srcs reveal">
+      <li><a href="https://business.walmart.com/ip/Mainstays-Mainstays-Double-Garment-Rack-Rich-Black-Metal-Frame/13030209152" rel="noopener">Mainstays Double Garment Rack</a></li>
+      <li><a href="https://www.walmart.com/ip/BENTISM-Clothes-Rack-300-lbs-Double-Hanging-Garment-Rack-with-Wheels-Heavy-Duty-Rolling-Clothing-Garment-Rack-36in-W-x-17-7in-D-x-80-3in-H-Black/1536602602" rel="noopener">VEVOR rolling garment rack</a></li>
+      <li><a href="https://www.amazon.com/dp/B07SM8VJ6P" rel="noopener">Sportsroyals Power Tower</a></li>
+      <li><a href="https://joroto.com/products/joroto-ju30-power-tower-foldable-pull-up-dip-station" rel="noopener">JOROTO JU30</a></li>
+      <li><a href="https://www.roguefitness.com/rogue-mil-pull-up-station" rel="noopener">Rogue MIL Pull-up Station</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow reveal">FAQ</p>
+    <h2 class="reveal d1">Honest answers.</h2>
+    <div class="faq reveal">
+      <details><summary>Can I buy it?</summary><p>Not yet. This is a concept, and there is nothing to buy: no payments, no preorders. The Get notified button just opens an email to register interest.</p></details>
+      <details><summary>How much weight can it hold?</summary><p>The design target is a 300 lb user, with the bar designed for 750 lb static (2.5&times;). That is a target, not a rating. No rating will be published until a prototype has been tested.</p></details>
+      <details><summary>Can I do kipping pull-ups or muscle-ups?</summary><p>Undecided. The baseline is strict pull-ups. Dynamic moves load the frame sideways and can tip a tall, narrow object, which is why the concept has outriggers, but that claim has to be proven by testing first.</p></details>
+      <details><summary>Will it tip over?</summary><p>That is the central design problem. The answer is layered: deep feet, fold-out outriggers, weight low in the frame, and an optional wall strap. It will be tested before any claim is made.</p></details>
+      <details><summary>Does it need drilling or a wall mount?</summary><p>No. It is freestanding. The wall strap is optional for extra stability.</p></details>
+      <details><summary>What ceiling height does it need?</summary><p>It is about 86 in tall, so an 8 ft (96 in) ceiling leaves around 10 in above the frame. Tall users may need to bend their knees. Telescoping height adjustment is an idea under consideration.</p></details>
+      <details><summary>Does it have wheels?</summary><p>No casters are planned, since wheels work against stability during pull-ups. Leveling feet are planned instead.</p></details>
+      <details><summary>How much can the clothes rail hold?</summary><p>The rail load rating is not set yet. Commercial 1 in garment rails are commonly rated 44 to 50 lb each; this rail's rating will come from testing.</p></details>
+      <details><summary>Are the images real photos?</summary><p>No. The bedroom and close-up images are AI-generated concept renders. The 3D model is built to the research dimensions but is design-intent, not final.</p></details>
+      <details><summary>Is the name final?</summary><p>No. The brand name is a placeholder and has not been checked as a trademark.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- NOTIFY -->
+<section class="notify" id="notify">
+  <div class="wrap narrow center">
+    <h2 class="reveal">Want to hear <em>if this gets built?</em></h2>
+    <p class="lede reveal d1">Tap the button and your email app opens with a short message ready to send. No payment, no preorder, no ads.</p>
+    <div class="cta-row center reveal d2">
+      <a class="btn btn-light" id="notify-btn" href="mailto:hello@example.com">Get notified</a>
+    </div>
+    <p class="fine reveal d3">The address is a placeholder. It will be replaced before launch.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span data-brand>PERCH</span></a>
+      <p class="fine"><span data-brand>PERCH</span> is a placeholder name and not a registered brand.</p>
+    </div>
+    <p class="fine">Concept stage. Images are AI-generated concept renders, not product photos. Specs are design targets pending testing. Not tested or certified to any standard. Nothing on this site is an offer to sell.</p>
+  </div>
+</footer>
+
+<script src="js/main.js" type="module"></script>
+</body>
+</html>
